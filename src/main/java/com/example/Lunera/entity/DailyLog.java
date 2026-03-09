@@ -2,14 +2,18 @@ package com.example.Lunera.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Entity
-@Table(name = "daily_logs")
+@Table(
+    name = "daily_logs",
+    uniqueConstraints = @UniqueConstraint(columnNames = {"account_id", "date"})
+)
 public class DailyLog {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+   // @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private String id;
 
     private String accountId;
 
@@ -30,11 +34,11 @@ public class DailyLog {
     @Column(length = 700)
     private String notes;
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
